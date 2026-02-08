@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NERD Form - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Additional admin styles */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #000;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            padding: 15px 30px;
+            cursor: pointer;
+            font-weight: 600;
+            border: none;
+            background: none;
+            font-size: 16px;
+        }
+
+        .tab.active {
+            background: #000;
+            color: #fff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .field-group {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .field-group h4 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .field-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .field-item:last-child {
+            border-bottom: none;
+        }
+
+        .field-checkbox {
+            margin-right: 15px;
+        }
+
+        .field-label {
+            flex: 1;
+        }
+
+        .required-toggle {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        .required-toggle input {
+            width: auto;
+        }
+
+        .config-list {
+            margin-top: 30px;
+        }
+
+        .config-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #000;
+            margin-bottom: 10px;
+        }
+
+        .config-link {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .config-link input {
+            width: 300px;
+            padding: 8px;
+            border: 1px solid #000;
+        }
+
+        .btn-copy {
+            padding: 8px 15px;
+            background: #000;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-copy:hover {
+            background: #333;
+        }
+
+        .select-all-row {
+            padding: 15px;
+            background: #f5f5f5;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Admin Login -->
+        <div class="admin-login" id="loginSection">
+            <h2>Admin Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter admin email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn btn-next" id="loginBtn">Login</button>
+                <div class="admin-error" id="loginError">Invalid credentials. Please try again.</div>
+            </form>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div class="admin-dashboard" id="dashboardSection">
+            <header class="admin-header">
+                <h1>NERD Form Admin</h1>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </header>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('create')">Create Form Link</button>
+                <button class="tab" onclick="switchTab('configs')">Form Configurations</button>
+                <button class="tab" onclick="switchTab('submissions')">Submissions</button>
+            </div>
+
+            <!-- Tab: Create Form Link -->
+            <div class="tab-content active" id="tab-create">
+                <h2 style="margin-bottom: 20px;">Create New Form Configuration</h2>
+
+                <div class="form-group">
+                    <label for="configName">Configuration Name</label>
+                    <input type="text" id="configName" placeholder="e.g., Full Registration, Basic Info Only">
+                </div>
+
+                <div class="select-all-row">
+                    <label><input type="checkbox" id="selectAllFields" onchange="toggleAllFields()"> Select All
+                        Fields</label>
+                    <label><input type="checkbox" id="requireAllFields" onchange="toggleAllRequired()"> Make All
+                        Required</label>
+                </div>
+
+                <!-- Field Groups -->
+                <div class="field-group">
+                    <h4>Basic Information</h4>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_email" checked>
+                        <span class="field-label">Email</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_email" checked> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_student_role">
+                        <span class="field-label">Student Role</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_student_role"> Required
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <h4>Academic Structure</h4>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_institution">
+                        <span class="field-label">Institution</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_institution"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_faculty">
+                        <span class="field-label">Faculty</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_faculty"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_department">
+                        <span class="field-label">Department</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_department"> Required
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <h4>Programme & Academic Details</h4>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_programme_category">
+                        <span class="field-label">Programme Category</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_programme_category"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_programme_type">
+                        <span class="field-label">Programme Type</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_programme_type"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_course">
+                        <span class="field-label">Course</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_course"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_title">
+                        <span class="field-label">Title</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_title"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_matric_number">
+                        <span class="field-label">Matric Number</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_matric_number"> Required
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <h4>Personal Information</h4>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_first_name" checked>
+                        <span class="field-label">First Name</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_first_name" checked> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_middle_name">
+                        <span class="field-label">Middle Name</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_middle_name"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_surname" checked>
+                        <span class="field-label">Surname</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_surname" checked> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_sex">
+                        <span class="field-label">Sex</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_sex"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_date_of_birth">
+                        <span class="field-label">Date of Birth</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_date_of_birth"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_marital_status">
+                        <span class="field-label">Marital Status</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_marital_status"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_nin">
+                        <span class="field-label">NIN (11 Digits)</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_nin"> Required
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <h4>Contact & Security</h4>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_country">
+                        <span class="field-label">Country</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_country"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_lga">
+                        <span class="field-label">Local Government Area</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_lga"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_town_city">
+                        <span class="field-label">Town / City</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_town_city"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_contact_address">
+                        <span class="field-label">Contact Address</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_contact_address"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_phone_number">
+                        <span class="field-label">Phone Number</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_phone_number"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_contact_email">
+                        <span class="field-label">Contact Email</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_contact_email"> Required
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <h4>Next of Kin</h4>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_kin_name">
+                        <span class="field-label">Contact Name</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_kin_name"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_kin_phone">
+                        <span class="field-label">Phone Number</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_kin_phone"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_kin_email">
+                        <span class="field-label">Email Address</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_kin_email"> Required
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <h4>Supervisor</h4>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_supervisor_name">
+                        <span class="field-label">Supervisor Full Name</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_supervisor_name"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_supervisor_email">
+                        <span class="field-label">Email Address</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_supervisor_email"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_supervisor_phone">
+                        <span class="field-label">Phone Number</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_supervisor_phone"> Required
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <h4>HOD</h4>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_hod_name">
+                        <span class="field-label">HOD Full Name</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_hod_name"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_hod_email">
+                        <span class="field-label">Email Address</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_hod_email"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_hod_phone">
+                        <span class="field-label">Phone Number</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_hod_phone"> Required
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <h4>KYC Documents</h4>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_passport">
+                        <span class="field-label">Passport Photograph</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_passport"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_id_card">
+                        <span class="field-label">ID Card (Voter's Card, National ID)</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_id_card"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_school_id_card">
+                        <span class="field-label">School ID Card</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_school_id_card"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_result">
+                        <span class="field-label">Statement of Result or Certificate</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_result"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_project">
+                        <span class="field-label">School Project (Soft Copy)</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_project"> Required
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <input type="checkbox" class="field-checkbox" id="field_certification">
+                        <span class="field-label">Signed Certification Page</span>
+                        <div class="required-toggle">
+                            <input type="checkbox" id="req_certification"> Required
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-submit" onclick="generateFormLink()" style="width: 100%; margin-top: 20px;">
+                    Generate Form Link
+                </button>
+
+                <div id="generatedLink"
+                    style="display: none; margin-top: 20px; padding: 20px; background: #f5f5f5; border: 2px solid #000;">
+                    <h3 style="margin-bottom: 10px;">Generated Link:</h3>
+                    <div class="config-link">
+                        <input type="text" id="linkInput" readonly>
+                        <button class="btn-copy" onclick="copyLink()">Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Form Configurations -->
+            <div class="tab-content" id="tab-configs">
+                <h2 style="margin-bottom: 20px;">Form Configurations</h2>
+                <div id="configsList">
+                    <div class="loading" id="configsLoading">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Submissions -->
+            <div class="tab-content" id="tab-submissions">
+                <!-- Stats -->
+                <div class="stats-bar">
+                    <div class="stat-box">
+                        <div class="stat-number" id="totalRegistrations">0</div>
+                        <div class="stat-label">Total Registrations</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="todayRegistrations">0</div>
+                        <div class="stat-label">Today</div>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search by name, email, or matric number..."
+                        oninput="filterRegistrations()">
+                </div>
+
+                <!-- Registrations Table -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Matric No.</th>
+                                <th>Form Config</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registrationsTable">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="loading" id="tableLoading">
+                    <div class="spinner"></div>
+                </div>
+
+                <p id="noData" style="text-align: center; display: none; color: #555; padding: 40px;">No registrations
+                    found.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 style="margin-bottom: 25px;">Registration Details</h2>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

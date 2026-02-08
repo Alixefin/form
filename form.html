@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NERD Form Registration</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1>NERD Form</h1>
+            <p>Please fill in all required fields</p>
+        </div>
+
+        <!-- Loading config -->
+        <div class="loading" id="configLoading">
+            <div class="spinner"></div>
+            <p>Loading form...</p>
+        </div>
+
+        <!-- Error state -->
+        <div class="error-state" id="errorState" style="display: none; text-align: center; padding: 50px;">
+            <h2>Form Not Found</h2>
+            <p>This form link is invalid or has been disabled.</p>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="registrationForm" style="display: none;">
+            <!-- Hidden config ID -->
+            <input type="hidden" id="configId">
+
+            <!-- All possible form fields - will be shown/hidden based on config -->
+
+            <!-- Basic Information -->
+            <div class="form-section" id="section_basic">
+                <h3>Basic Information</h3>
+                <div class="form-group" id="group_email">
+                    <label for="email">Email <span class="req-star" id="star_email">*</span></label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group" id="group_student_role">
+                    <label for="studentRole">Student Role <span class="req-star" id="star_student_role">*</span></label>
+                    <select id="studentRole">
+                        <option value="">Select role</option>
+                        <option value="Undergraduate">Undergraduate</option>
+                        <option value="Postgraduate">Postgraduate</option>
+                        <option value="PhD">PhD</option>
+                        <option value="Alumni">Alumni</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Academic Structure -->
+            <div class="form-section" id="section_academic">
+                <h3>Academic Structure</h3>
+                <div class="form-group" id="group_institution">
+                    <label for="institution">Institution <span class="req-star" id="star_institution">*</span></label>
+                    <input type="text" id="institution" placeholder="Enter institution name">
+                </div>
+                <div class="form-group" id="group_faculty">
+                    <label for="faculty">Faculty <span class="req-star" id="star_faculty">*</span></label>
+                    <input type="text" id="faculty" placeholder="Enter faculty name">
+                </div>
+                <div class="form-group" id="group_department">
+                    <label for="department">Department <span class="req-star" id="star_department">*</span></label>
+                    <input type="text" id="department" placeholder="Enter department name">
+                </div>
+            </div>
+
+            <!-- Programme & Academic Details -->
+            <div class="form-section" id="section_programme">
+                <h3>Programme & Academic Details</h3>
+                <div class="form-group" id="group_programme_category">
+                    <label for="programmeCategory">Programme Category <span class="req-star"
+                            id="star_programme_category">*</span></label>
+                    <select id="programmeCategory">
+                        <option value="">Select category</option>
+                        <option value="Science">Science</option>
+                        <option value="Arts">Arts</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Medicine">Medicine</option>
+                        <option value="Law">Law</option>
+                        <option value="Business">Business</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group" id="group_programme_type">
+                    <label for="programmeType">Programme Type <span class="req-star"
+                            id="star_programme_type">*</span></label>
+                    <select id="programmeType">
+                        <option value="">Select type</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Distance Learning">Distance Learning</option>
+                    </select>
+                </div>
+                <div class="form-group" id="group_course">
+                    <label for="course">Course <span class="req-star" id="star_course">*</span></label>
+                    <input type="text" id="course" placeholder="Enter course name">
+                </div>
+                <div class="form-group" id="group_title">
+                    <label for="title">Title <span class="req-star" id="star_title">*</span></label>
+                    <input type="text" id="title" placeholder="Enter title">
+                </div>
+                <div class="form-group" id="group_matric_number">
+                    <label for="matricNumber">Matric Number <span class="req-star"
+                            id="star_matric_number">*</span></label>
+                    <input type="text" id="matricNumber" placeholder="Enter matric number">
+                </div>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="form-section" id="section_personal">
+                <h3>Personal Information</h3>
+                <div class="form-row">
+                    <div class="form-group" id="group_first_name">
+                        <label for="firstName">First Name <span class="req-star" id="star_first_name">*</span></label>
+                        <input type="text" id="firstName" placeholder="First name">
+                    </div>
+                    <div class="form-group" id="group_middle_name">
+                        <label for="middleName">Middle Name <span class="req-star"
+                                id="star_middle_name">*</span></label>
+                        <input type="text" id="middleName" placeholder="Middle name">
+                    </div>
+                    <div class="form-group" id="group_surname">
+                        <label for="surname">Surname <span class="req-star" id="star_surname">*</span></label>
+                        <input type="text" id="surname" placeholder="Surname">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" id="group_sex">
+                        <label for="sex">Sex <span class="req-star" id="star_sex">*</span></label>
+                        <select id="sex">
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="group_date_of_birth">
+                        <label for="dateOfBirth">Date of Birth <span class="req-star"
+                                id="star_date_of_birth">*</span></label>
+                        <input type="date" id="dateOfBirth">
+                    </div>
+                    <div class="form-group" id="group_marital_status">
+                        <label for="maritalStatus">Marital Status <span class="req-star"
+                                id="star_marital_status">*</span></label>
+                        <select id="maritalStatus">
+                            <option value="">Select</option>
+                            <option value="Single">Single</option>
+                            <option value="Married">Married</option>
+                            <option value="Divorced">Divorced</option>
+                            <option value="Widowed">Widowed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" id="group_nin">
+                    <label for="nin">NIN (11 Digits) <span class="req-star" id="star_nin">*</span></label>
+                    <input type="text" id="nin" placeholder="Enter 11-digit NIN" maxlength="11" pattern="[0-9]{11}">
+                </div>
+            </div>
+
+            <!-- Contact & Security -->
+            <div class="form-section" id="section_contact">
+                <h3>Contact & Security</h3>
+                <div class="form-row">
+                    <div class="form-group" id="group_country">
+                        <label for="country">Country <span class="req-star" id="star_country">*</span></label>
+                        <input type="text" id="country" value="Nigeria" placeholder="Country">
+                    </div>
+                    <div class="form-group" id="group_lga">
+                        <label for="lga">Local Government Area <span class="req-star" id="star_lga">*</span></label>
+                        <input type="text" id="lga" placeholder="LGA">
+                    </div>
+                    <div class="form-group" id="group_town_city">
+                        <label for="townCity">Town / City <span class="req-star" id="star_town_city">*</span></label>
+                        <input type="text" id="townCity" placeholder="Town or city">
+                    </div>
+                </div>
+                <div class="form-group" id="group_contact_address">
+                    <label for="contactAddress">Contact Address <span class="req-star"
+                            id="star_contact_address">*</span></label>
+                    <textarea id="contactAddress" rows="3" placeholder="Enter your full address"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" id="group_phone_number">
+                        <label for="phoneNumber">Phone Number <span class="req-star"
+                                id="star_phone_number">*</span></label>
+                        <input type="tel" id="phoneNumber" placeholder="e.g., 08012345678">
+                    </div>
+                    <div class="form-group" id="group_contact_email">
+                        <label for="contactEmail">Contact Email <span class="req-star"
+                                id="star_contact_email">*</span></label>
+                        <input type="email" id="contactEmail" placeholder="Contact email">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next of Kin -->
+            <div class="form-section" id="section_kin">
+                <h3>Next of Kin</h3>
+                <div class="form-group" id="group_kin_name">
+                    <label for="kinName">Contact Name <span class="req-star" id="star_kin_name">*</span></label>
+                    <input type="text" id="kinName" placeholder="Full name of next of kin">
+                </div>
+                <div class="form-row">
+                    <div class="form-group" id="group_kin_phone">
+                        <label for="kinPhone">Phone Number <span class="req-star" id="star_kin_phone">*</span></label>
+                        <input type="tel" id="kinPhone" placeholder="Phone number">
+                    </div>
+                    <div class="form-group" id="group_kin_email">
+                        <label for="kinEmail">Email Address <span class="req-star" id="star_kin_email">*</span></label>
+                        <input type="email" id="kinEmail" placeholder="Email address">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Supervisor -->
+            <div class="form-section" id="section_supervisor">
+                <h3>Supervisor</h3>
+                <div class="form-group" id="group_supervisor_name">
+                    <label for="supervisorName">Supervisor Full Name <span class="req-star"
+                            id="star_supervisor_name">*</span></label>
+                    <input type="text" id="supervisorName" placeholder="Full name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group" id="group_supervisor_email">
+                        <label for="supervisorEmail">Email Address <span class="req-star"
+                                id="star_supervisor_email">*</span></label>
+                        <input type="email" id="supervisorEmail" placeholder="Email">
+                    </div>
+                    <div class="form-group" id="group_supervisor_phone">
+                        <label for="supervisorPhone">Phone Number <span class="req-star"
+                                id="star_supervisor_phone">*</span></label>
+                        <input type="tel" id="supervisorPhone" placeholder="Phone">
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOD -->
+            <div class="form-section" id="section_hod">
+                <h3>HOD</h3>
+                <div class="form-group" id="group_hod_name">
+                    <label for="hodName">HOD Full Name <span class="req-star" id="star_hod_name">*</span></label>
+                    <input type="text" id="hodName" placeholder="Full name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group" id="group_hod_email">
+                        <label for="hodEmail">Email Address <span class="req-star" id="star_hod_email">*</span></label>
+                        <input type="email" id="hodEmail" placeholder="Email">
+                    </div>
+                    <div class="form-group" id="group_hod_phone">
+                        <label for="hodPhone">Phone Number <span class="req-star" id="star_hod_phone">*</span></label>
+                        <input type="tel" id="hodPhone" placeholder="Phone">
+                    </div>
+                </div>
+            </div>
+
+            <!-- KYC Documents -->
+            <div class="form-section" id="section_kyc">
+                <h3>KYC Documents</h3>
+
+                <div class="form-group file-upload" id="group_passport">
+                    <label>Passport Photograph <span class="req-star" id="star_passport">*</span></label>
+                    <div class="file-upload-box">
+                        <input type="file" id="passport" accept="image/*" onchange="updateFileName(this)">
+                        <span class="file-name"></span>
+                        <span class="file-placeholder">Click to upload passport photo</span>
+                    </div>
+                </div>
+
+                <div class="form-group file-upload" id="group_id_card">
+                    <label>ID Card (Voter's Card, National ID) <span class="req-star" id="star_id_card">*</span></label>
+                    <div class="file-upload-box">
+                        <input type="file" id="idCard" accept="image/*,.pdf" onchange="updateFileName(this)">
+                        <span class="file-name"></span>
+                        <span class="file-placeholder">Click to upload ID card</span>
+                    </div>
+                </div>
+
+                <div class="form-group file-upload" id="group_school_id_card">
+                    <label>School ID Card <span class="req-star" id="star_school_id_card">*</span></label>
+                    <div class="file-upload-box">
+                        <input type="file" id="schoolIdCard" accept="image/*,.pdf" onchange="updateFileName(this)">
+                        <span class="file-name"></span>
+                        <span class="file-placeholder">Click to upload school ID card</span>
+                    </div>
+                </div>
+
+                <div class="form-group file-upload" id="group_result">
+                    <label>Statement of Result or Certificate <span class="req-star" id="star_result">*</span></label>
+                    <div class="file-upload-box">
+                        <input type="file" id="result" accept="image/*,.pdf" onchange="updateFileName(this)">
+                        <span class="file-name"></span>
+                        <span class="file-placeholder">Click to upload result</span>
+                    </div>
+                </div>
+
+                <div class="form-group file-upload" id="group_project">
+                    <label>School Project (Soft Copy) <span class="req-star" id="star_project">*</span></label>
+                    <div class="file-upload-box">
+                        <input type="file" id="project" accept=".pdf,.doc,.docx" onchange="updateFileName(this)">
+                        <span class="file-name"></span>
+                        <span class="file-placeholder">Click to upload project</span>
+                    </div>
+                </div>
+
+                <div class="form-group file-upload" id="group_certification">
+                    <label>Signed Certification Page <span class="req-star" id="star_certification">*</span></label>
+                    <div class="file-upload-box">
+                        <input type="file" id="certification" accept="image/*,.pdf" onchange="updateFileName(this)">
+                        <span class="file-name"></span>
+                        <span class="file-placeholder">Click to upload certification page</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-submit">Submit Registration</button>
+            </div>
+        </form>
+
+        <!-- Loading Spinner -->
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Submitting your registration...</p>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage" style="display: none;">
+            <div class="success-icon">✓</div>
+            <h2>Registration Successful!</h2>
+            <p>Your registration has been submitted successfully. You will receive a confirmation email shortly.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/form.js"></script>
+</body>
+
+</html>

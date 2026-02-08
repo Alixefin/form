@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NERD Form - Registration</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>NERD FORM</h1>
+            <p>NERD Registration Portal</p>
+        </header>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class="step-dot active" data-step="1">1</div>
+            <div class="step-dot" data-step="2">2</div>
+            <div class="step-dot" data-step="3">3</div>
+            <div class="step-dot" data-step="4">4</div>
+            <div class="step-dot" data-step="5">5</div>
+            <div class="step-dot" data-step="6">6</div>
+            <div class="step-dot" data-step="7">7</div>
+            <div class="step-dot" data-step="8">8</div>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="registrationForm">
+            <!-- Step 1: Email & Role -->
+            <div class="form-step active" data-step="1">
+                <h2 class="step-title">Step 1: Email & Student Role</h2>
+                
+                <div class="form-group">
+                    <label for="email" class="required">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentRole">Student Role</label>
+                    <select id="studentRole" name="studentRole">
+                        <option value="Student">Student</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <div></div>
+                    <button type="button" class="btn btn-next" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Academic Structure -->
+            <div class="form-step" data-step="2">
+                <h2 class="step-title">Step 2: Academic Structure</h2>
+                
+                <div class="form-group">
+                    <label for="institution" class="required">Institution</label>
+                    <input type="text" id="institution" name="institution" required placeholder="Enter your institution name">
+                </div>
+
+                <div class="form-group">
+                    <label for="faculty" class="required">Faculty</label>
+                    <input type="text" id="faculty" name="faculty" required placeholder="Enter your faculty">
+                </div>
+
+                <div class="form-group">
+                    <label for="department" class="required">Department</label>
+                    <input type="text" id="department" name="department" required placeholder="Enter your department">
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-prev" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Programme & Academic Details -->
+            <div class="form-step" data-step="3">
+                <h2 class="step-title">Step 3: Programme & Academic Details</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="programmeCategory">Programme Category</label>
+                        <select id="programmeCategory" name="programmeCategory">
+                            <option value="Undergraduate">Undergraduate</option>
+                            <option value="Postgraduate">Postgraduate</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="programmeType">Programme Type</label>
+                        <select id="programmeType" name="programmeType">
+                            <option value="BSc">BSc</option>
+                            <option value="BA">BA</option>
+                            <option value="BTech">BTech</option>
+                            <option value="BEng">BEng</option>
+                            <option value="MSc">MSc</option>
+                            <option value="MA">MA</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="course" class="required">Course</label>
+                    <input type="text" id="course" name="course" required placeholder="Enter your course">
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input type="text" id="title" name="title" placeholder="Enter project/thesis title">
+                </div>
+
+                <div class="form-group">
+                    <label for="matricNumber" class="required">Matric Number</label>
+                    <input type="text" id="matricNumber" name="matricNumber" required placeholder="Enter your matric number">
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-prev" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Personal Information -->
+            <div class="form-step" data-step="4">
+                <h2 class="step-title">Step 4: Personal Information</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName" class="required">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required placeholder="Enter first name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="middleName">Middle Name</label>
+                        <input type="text" id="middleName" name="middleName" placeholder="Enter middle name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="surname" class="required">Surname</label>
+                    <input type="text" id="surname" name="surname" required placeholder="Enter surname">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sex" class="required">Sex</label>
+                        <select id="sex" name="sex" required>
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateOfBirth" class="required">Date of Birth</label>
+                        <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="maritalStatus">Marital Status</label>
+                        <select id="maritalStatus" name="maritalStatus">
+                            <option value="">Select</option>
+                            <option value="Single">Single</option>
+                            <option value="Married">Married</option>
+                            <option value="Divorced">Divorced</option>
+                            <option value="Widowed">Widowed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nin" class="required">NIN (11 Digits)</label>
+                        <input type="text" id="nin" name="nin" required maxlength="11" pattern="[0-9]{11}" placeholder="Enter 11-digit NIN">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-prev" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 5: Contact & Security -->
+            <div class="form-step" data-step="5">
+                <h2 class="step-title">Step 5: Contact & Security</h2>
+                
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <input type="text" id="country" name="country" value="Nigeria" readonly>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lga" class="required">Local Government Area</label>
+                        <input type="text" id="lga" name="lga" required placeholder="Enter LGA">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="townCity" class="required">Town / City</label>
+                        <input type="text" id="townCity" name="townCity" required placeholder="Enter town/city">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactAddress" class="required">Contact Address</label>
+                    <textarea id="contactAddress" name="contactAddress" rows="3" required placeholder="Enter your full address"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phoneNumber" class="required">Phone Number</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="Enter phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactEmail" class="required">Email</label>
+                        <input type="email" id="contactEmail" name="contactEmail" required placeholder="Confirm email address">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-prev" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 6: Next of Kin -->
+            <div class="form-step" data-step="6">
+                <h2 class="step-title">Step 6: Next of Kin</h2>
+                
+                <div class="form-group">
+                    <label for="kinName" class="required">Contact Name</label>
+                    <input type="text" id="kinName" name="kinName" required placeholder="Enter next of kin name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="kinPhone" class="required">Phone Number</label>
+                        <input type="tel" id="kinPhone" name="kinPhone" required placeholder="Enter phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kinEmail">Email Address</label>
+                        <input type="email" id="kinEmail" name="kinEmail" placeholder="Enter email address">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-prev" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 7: Signatures -->
+            <div class="form-step" data-step="7">
+                <h2 class="step-title">Step 7: Signatures</h2>
+                
+                <h3 style="margin: 20px 0 15px; font-size: 1.1rem;">Supervisor Details</h3>
+                <div class="form-group">
+                    <label for="supervisorName" class="required">Supervisor Full Name</label>
+                    <input type="text" id="supervisorName" name="supervisorName" required placeholder="Enter supervisor's full name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="supervisorEmail" class="required">Email Address</label>
+                        <input type="email" id="supervisorEmail" name="supervisorEmail" required placeholder="Enter email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="supervisorPhone" class="required">Phone Number</label>
+                        <input type="tel" id="supervisorPhone" name="supervisorPhone" required placeholder="Enter phone number">
+                    </div>
+                </div>
+
+                <h3 style="margin: 30px 0 15px; font-size: 1.1rem;">HOD Details</h3>
+                <div class="form-group">
+                    <label for="hodName" class="required">HOD Full Name</label>
+                    <input type="text" id="hodName" name="hodName" required placeholder="Enter HOD's full name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hodEmail" class="required">Email Address</label>
+                        <input type="email" id="hodEmail" name="hodEmail" required placeholder="Enter email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hodPhone" class="required">Phone Number</label>
+                        <input type="tel" id="hodPhone" name="hodPhone" required placeholder="Enter phone number">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-prev" onclick="prevStep()">Previous</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 8: KYC Documents -->
+            <div class="form-step" data-step="8">
+                <h2 class="step-title">Step 8: KYC Documents</h2>
+                
+                <div class="form-group">
+                    <label class="required">Passport Photograph</label>
+                    <div class="file-upload" onclick="document.getElementById('passport').click()">
+                        <input type="file" id="passport" name="passport" accept="image/*" required onchange="updateFileName(this)">
+                        <p class="upload-text">Click to upload passport photograph</p>
+                        <p class="file-name"></p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">ID Card (Voter's Card, National ID, etc.)</label>
+                    <div class="file-upload" onclick="document.getElementById('idCard').click()">
+                        <input type="file" id="idCard" name="idCard" accept="image/*,.pdf" required onchange="updateFileName(this)">
+                        <p class="upload-text">Click to upload ID card</p>
+                        <p class="file-name"></p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Statement of Result or Certificate</label>
+                    <div class="file-upload" onclick="document.getElementById('result').click()">
+                        <input type="file" id="result" name="result" accept="image/*,.pdf" required onchange="updateFileName(this)">
+                        <p class="upload-text">Click to upload result/certificate</p>
+                        <p class="file-name"></p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">School Project (Soft Copy)</label>
+                    <div class="file-upload" onclick="document.getElementById('project').click()">
+                        <input type="file" id="project" name="project" accept=".pdf,.doc,.docx" required onchange="updateFileName(this)">
+                        <p class="upload-text">Click to upload project document</p>
+                        <p class="file-name"></p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Signed Certification Page</label>
+                    <div class="file-upload" onclick="document.getElementById('certification').click()">
+                        <input type="file" id="certification" name="certification" accept="image/*,.pdf" required onchange="updateFileName(this)">
+                        <p class="upload-text">Click to upload signed certification page</p>
+                        <p class="file-name"></p>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-prev" onclick="prevStep()">Previous</button>
+                    <button type="submit" class="btn btn-submit">Submit Registration</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Loading State -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 15px;">Submitting your registration...</p>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage">
+            <h2>Registration Successful!</h2>
+            <p>Your NERD registration has been submitted successfully.</p>
+            <p>You will receive a confirmation email shortly.</p>
+            <button class="btn btn-next" style="margin-top: 20px;" onclick="location.reload()">Submit Another Registration</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/form.js"></script>
+</body>
+</html>
