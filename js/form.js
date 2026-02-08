@@ -60,21 +60,28 @@ const SECTION_FIELDS = {
 
 // Load form configuration on page load
 async function loadFormConfig() {
+    console.log('Loading form config...');
     const urlParams = new URLSearchParams(window.location.search);
     configId = urlParams.get('config');
 
+    console.log('Config ID from URL:', configId);
+
     if (!configId) {
+        console.error('No config ID in URL');
         showError();
         return;
     }
 
     try {
+        console.log('Fetching config from Supabase...');
         const { data, error } = await _supabase
             .from('form_configs')
             .select('*')
             .eq('id', configId)
             .eq('is_active', true)
             .single();
+
+        console.log('Supabase response:', { data, error });
 
         if (error || !data) {
             console.error('Config load error:', error);
@@ -84,6 +91,7 @@ async function loadFormConfig() {
 
         formConfig = data;
         document.getElementById('configId').value = configId;
+        console.log('Setting up form with config:', formConfig);
         setupForm();
 
     } catch (error) {
@@ -101,6 +109,7 @@ function showError() {
 // Setup form based on configuration
 function setupForm() {
     const fields = formConfig.fields;
+    console.log('Fields config:', fields);
 
     // Hide all groups and stars first
     document.querySelectorAll('[id^="group_"]').forEach(el => el.style.display = 'none');
@@ -114,6 +123,7 @@ function setupForm() {
 
             if (group) {
                 group.style.display = 'block';
+                console.log(`Showing field: ${fieldName}`);
 
                 // Set required attribute
                 const inputId = FIELD_INPUT_MAP[fieldName];
@@ -148,13 +158,18 @@ function setupForm() {
     // Show form
     document.getElementById('configLoading').style.display = 'none';
     document.getElementById('registrationForm').style.display = 'block';
+    console.log('Form setup complete');
 }
 
 // Initialize
-loadFormConfig();
+document.addEventListener('DOMContentLoaded', function () {
+    console.log('DOM loaded, initializing form...');
+    loadFormConfig();
+});
 
 // Update file name display
 function updateFileName(input) {
+    console.log('File selected:', input.files[0]?.name);
     const fileName = input.files[0]?.name || '';
     const box = input.closest('.file-upload-box');
     const nameSpan = box.querySelector('.file-name');
@@ -174,6 +189,7 @@ function updateFileName(input) {
 async function uploadFile(file, folder) {
     if (!file) return null;
 
+    console.log(`Uploading file to ${folder}:`, file.name);
     const fileExt = file.name.split('.').pop();
     const fileName = `${folder}/${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
 
@@ -190,27 +206,34 @@ async function uploadFile(file, folder) {
         .from('kyc-documents')
         .getPublicUrl(fileName);
 
+    console.log('File uploaded, URL:', urlData.publicUrl);
     return urlData.publicUrl;
 }
 
 // Handle form submission
-document.getElementById('registrationForm').addEventListener('submit', async function (e) {
+async function handleFormSubmit(e) {
     e.preventDefault();
+    console.log('Form submit triggered');
+
+    const form = document.getElementById('registrationForm');
 
     // Validate required fields
-    const requiredFields = this.querySelectorAll('[required]');
+    const requiredFields = form.querySelectorAll('[required]');
     let isValid = true;
 
     requiredFields.forEach(field => {
         // Skip hidden fields
-        if (field.closest('[id^="group_"]').style.display === 'none') return;
+        const group = field.closest('[id^="group_"]');
+        if (group && group.style.display === 'none') return;
 
         if (field.type === 'file') {
             if (field.files.length === 0) {
                 isValid = false;
-                field.closest('.file-upload-box').style.borderColor = 'red';
+                const box = field.closest('.file-upload-box');
+                if (box) box.style.borderColor = 'red';
             } else {
-                field.closest('.file-upload-box').style.borderColor = '#000';
+                const box = field.closest('.file-upload-box');
+                if (box) box.style.borderColor = '#000';
             }
         } else if (!field.value.trim()) {
             isValid = false;
@@ -226,7 +249,7 @@ document.getElementById('registrationForm').addEventListener('submit', async fun
     }
 
     // Show loading
-    document.getElementById('registrationForm').style.display = 'none';
+    form.style.display = 'none';
     document.getElementById('loading').style.display = 'block';
 
     try {
@@ -240,6 +263,8 @@ document.getElementById('registrationForm').addEventListener('submit', async fun
             certification: document.getElementById('certification')?.files[0]
         };
 
+        console.log('Files to upload:', files);
+
         // Upload files if they exist
         const uploadPromises = Object.entries(files).map(async ([key, file]) => {
             if (!file) return [key, null];
@@ -250,6 +275,8 @@ document.getElementById('registrationForm').addEventListener('submit', async fun
 
         const uploadResults = await Promise.all(uploadPromises);
         const urls = Object.fromEntries(uploadResults);
+
+        console.log('Upload results:', urls);
 
         // Prepare form data
         const formData = {
@@ -294,12 +321,19 @@ document.getElementById('registrationForm').addEventListener('submit', async fun
             certification_url: urls.certification
         };
 
+        console.log('Submitting form data:', formData);
+
         // Insert into database
         const { data, error } = await _supabase
             .from('registrations')
             .insert([formData]);
 
-        if (error) throw error;
+        if (error) {
+            console.error('Database error:', error);
+            throw error;
+        }
+
+        console.log('Submission successful');
 
         // Show success
         document.getElementById('loading').style.display = 'none';
@@ -308,15 +342,21 @@ document.getElementById('registrationForm').addEventListener('submit', async fun
     } catch (error) {
         console.error('Submission error:', error);
         document.getElementById('loading').style.display = 'none';
-        document.getElementById('registrationForm').style.display = 'block';
+        form.style.display = 'block';
         alert('Error: ' + (error.message || 'An error occurred while submitting your registration.'));
     }
-});
+}
+
+// Attach form submit handler
+document.getElementById('registrationForm').addEventListener('submit', handleFormSubmit);
 
 // Auto-fill contact email from main email
-document.getElementById('email')?.addEventListener('change', function () {
-    const contactEmail = document.getElementById('contactEmail');
-    if (contactEmail && !contactEmail.value) {
-        contactEmail.value = this.value;
-    }
-});
+const emailField = document.getElementById('email');
+if (emailField) {
+    emailField.addEventListener('change', function () {
+        const contactEmail = document.getElementById('contactEmail');
+        if (contactEmail && !contactEmail.value) {
+            contactEmail.value = this.value;
+        }
+    });
+}
